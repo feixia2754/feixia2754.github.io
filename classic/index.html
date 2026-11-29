@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Faye (Fei) Xia — CMU Chemical Engineering, AI product development, technical program management, and scientific machine learning.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+<title>Faye Xia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#FBFAFF; --surface:#FFFFFF; --text:#26233A; --muted:#6B6784; --line:#E6E2F4;
+  --lav:#B69CF4; --lav-soft:#EDE6FD; --lav-deep:#7C5CD6;
+  --blue:#8EC5F5; --blue-soft:#E4F1FD; --blue-deep:#3B82C4;
+  --yellow:#FFD86B; --yellow-soft:#FFF4CC; --yellow-deep:#B8860B;
+  --shadow:0 1px 6px rgba(124,92,214,.10), 0 4px 18px rgba(142,197,245,.14);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131F; --surface:#1E1B2B; --text:#EDEAF8; --muted:#A39FBA; --line:#302C42;
+    --lav:#B69CF4; --lav-soft:#2B2442; --lav-deep:#C6B2FA;
+    --blue:#8EC5F5; --blue-soft:#1F2C3E; --blue-deep:#9CCCF7;
+    --yellow:#FFD86B; --yellow-soft:#3A3320; --yellow-deep:#FFE08A;
+    --shadow:0 1px 6px rgba(0,0,0,.4), 0 4px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131F; --surface:#1E1B2B; --text:#EDEAF8; --muted:#A39FBA; --line:#302C42;
+  --lav:#B69CF4; --lav-soft:#2B2442; --lav-deep:#C6B2FA;
+  --blue:#8EC5F5; --blue-soft:#1F2C3E; --blue-deep:#9CCCF7;
+  --yellow:#FFD86B; --yellow-soft:#3A3320; --yellow-deep:#FFE08A;
+  --shadow:0 1px 6px rgba(0,0,0,.4), 0 4px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;padding-inline:16px;padding-block:0 64px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--lav-deep);outline-offset:2px;border-radius:6px}
+
+/* top bar */
+.top{max-width:1100px;margin:0 auto;display:flex;justify-content:flex-end;gap:18px;padding-block:14px;font-size:13px}
+.top a{color:var(--muted)}
+.top a:hover{color:var(--text)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:56px 28px;gap:22px}
+.wordmark{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-size:clamp(46px,9vw,84px);font-weight:600;letter-spacing:-.02em;line-height:1;margin:0;text-wrap:balance}
+.wordmark span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.wordmark:hover span{transform:translateY(-6px)}
+.wordmark span:nth-child(2){transition-delay:.04s}.wordmark span:nth-child(3){transition-delay:.08s}.wordmark span:nth-child(4){transition-delay:.12s}.wordmark span:nth-child(6){transition-delay:.16s}.wordmark span:nth-child(7){transition-delay:.20s}.wordmark span:nth-child(8){transition-delay:.24s}
+.c1{color:var(--lav-deep)}.c2{color:var(--blue-deep)}.c3{color:var(--yellow-deep)}
+.tag{color:var(--muted);font-size:15px;margin:-8px 0 0;max-width:34em;text-wrap:balance}
+.searchwrap{width:100%;max-width:620px}
+.search{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:12px 18px 12px 20px;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s}
+.search:focus-within{border-color:var(--lav);box-shadow:0 2px 10px rgba(124,92,214,.18),0 8px 28px rgba(142,197,245,.22)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none;min-width:0}
+.search input::placeholder{color:var(--muted)}
+.clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px;border-radius:50%}
+.clear:hover{color:var(--text)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 18px;border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--lav);background:var(--lav-soft);transform:translateY(-1px)}
+.btn.lucky:hover{background:var(--yellow-soft);border-color:var(--yellow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+.chip:hover,.chip.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+
+/* results */
+.results{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:38px}
+.meta{color:var(--muted);font-size:13px;min-height:20px;padding-inline:4px}
+.meta em{font-style:normal;color:var(--text);font-weight:600}
+section h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;padding-inline:4px;display:flex;align-items:center;gap:10px}
+section h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:var(--lav);box-shadow:var(--shadow)}
+.item.hide,section.hide,.chipsrow.hide{display:none}
+.crumb{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.crumb .when{margin-left:auto;font-variant-numeric:tabular-nums}
+.item h3{margin:0;font-size:19px;font-weight:600;line-height:1.3;color:var(--blue-deep)}
+.item h3 .role{color:var(--text);font-weight:500;font-size:15px;display:block}
+.item p{margin:8px 0 0;color:var(--muted)}
+.item ul{margin:10px 0 0;padding-left:18px;color:var(--text)}
+.item li{margin:4px 0}
+.item li::marker{color:var(--lav)}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;color:var(--lav-deep);font-size:13px;font-weight:600;margin-top:12px;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";font-size:12px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details summary:hover{text-decoration:underline}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.t{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--lav-soft);color:var(--lav-deep);font-weight:500}
+.t.b{background:var(--blue-soft);color:var(--blue-deep)}
+.t.y{background:var(--yellow-soft);color:var(--yellow-deep)}
+mark{background:var(--yellow-soft);color:inherit;border-radius:3px;padding:0 1px}
+
+/* skills */
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.skill h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.skill .tags{margin-top:0}
+.skill:nth-child(1) .t{background:var(--lav-soft);color:var(--lav-deep)}
+.skill:nth-child(2) .t{background:var(--blue-soft);color:var(--blue-deep)}
+.skill:nth-child(3) .t{background:var(--yellow-soft);color:var(--yellow-deep)}
+.skill:nth-child(4) .t{background:var(--lav-soft);color:var(--lav-deep)}
+
+/* honors */
+.honors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.honor{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.honor .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.honor b{display:block;font-size:14px}
+.honor span{color:var(--muted);font-size:13px}
+
+/* contact / footer */
+.contact{display:flex;gap:10px;flex-wrap:wrap}
+.contact a{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text);font-weight:500;font-size:14px}
+.contact a:hover{border-color:var(--blue);background:var(--blue-soft);text-decoration:none;color:var(--blue-deep)}
+.contact svg{width:16px;height:16px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;display:none}
+.empty.show{display:block}
+.empty b{color:var(--text)}
+footer{max-width:760px;margin:56px auto 0;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+.toplink{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s}
+.toplink.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:480px){.item{padding:16px 16px}.crumb .when{margin-left:0;width:100%}}
+/* P&G interactive workflow visualization */
+.pg-viz{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pg-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.pg-tab{flex:none;border:0;background:transparent;padding:9px 14px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.pg-tab:hover{color:var(--text);background:var(--bg)}
+.pg-tab.on{border-bottom-color:var(--blue-deep);color:var(--blue-deep);background:var(--blue-soft)}
+.pg-panel{padding:18px 16px;background:var(--bg)}
+.pg-panel.hide{display:none}
+.pg-row{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:2px}
+.pg-box{flex:1;min-width:110px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.pg-box.cs{border-top:3px solid #5CB85C}.pg-box.cs .pg-title{color:#3d8b3d}
+.pg-box.cc{border-top:3px solid #E91E8C}.pg-box.cc .pg-title{color:#b01a6f}
+.pg-box.ai{border-top:3px solid #3B82C4}.pg-box.ai .pg-title{color:#3B82C4}
+.pg-box.src{background:var(--lav-soft);border-color:var(--lav)}
+.pg-box.join{background:var(--blue-soft);border-color:var(--blue)}
+.pg-box.out-y{background:var(--yellow-soft);border-color:var(--yellow)}
+.pg-title{font-size:13px;font-weight:700;margin:0 0 5px;color:var(--text)}
+.pg-sub{font-size:11px;color:var(--muted);line-height:1.35;margin:0}
+.pg-arr{color:var(--muted);font-size:18px;padding:0 5px;flex:none;display:flex;align-items:center;justify-content:center}
+.pg-vstack{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pg-sources{display:flex;gap:8px;width:100%;align-items:stretch}
+.pg-col3{display:flex;gap:8px;width:100%}
+.pg-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;font-weight:600;margin-top:6px}
+.pg-badge.cs{background:#e8f5e9;color:#2e7d32}.pg-badge.cc{background:#fce4ec;color:#880e4f}.pg-badge.ai{background:var(--blue-soft);color:var(--blue-deep)}
+.pg-caption{font-size:11px;color:var(--muted);text-align:center;font-style:italic;margin-top:12px;margin-bottom:0}
+.pg-wide{width:100%;text-align:left}
+.pg-bullets{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.pg-bullets li{font-size:11px;color:var(--muted);padding-left:14px;position:relative;line-height:1.35}
+.pg-bullets li::before{content:"·";position:absolute;left:4px;color:var(--lav-deep)}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="../assets/Fei_Xia_TPM_Resume.pdf">Resume ↗</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <h1 class="wordmark" aria-label="Faye (Fei) Xia"><span class="c1">F</span><span class="c2">a</span><span class="c3">y</span><span class="c1">e</span><span>&nbsp;</span><span class="c2">X</span><span class="c1">i</span><span class="c3">a</span></h1>
+  <p class="tag">I’m Fei, a CMU Chemical Engineering student and AI startup co-founder. I’m drawn to unmet user needs and the data that reveals them, and enjoy turning open-ended questions into practical technical solutions that make everyday experiences better.</p>
+  <div class="searchwrap">
+    <label class="search" for="q">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search my experience, projects, skills…" autocomplete="off" aria-label="Search this page">
+      <button class="clear" id="clear" type="button" aria-label="Clear search" hidden>×</button>
+    </label>
+  </div>
+  <div class="buttons">
+    <button class="btn" id="searchBtn" type="button">Search</button>
+    <button class="btn lucky" id="lucky" type="button">I'm Feeling Lucky</button>
+  </div>
+  <div class="chips" aria-label="Quick filters">
+    <button class="chip" data-q="LLM">LLM agents</button>
+    <button class="chip" data-q="regression">regression</button>
+    <button class="chip" data-q="product">product</button>
+    <button class="chip" data-q="SolidWorks">SolidWorks</button>
+    <button class="chip" data-q="Python">Python</button>
+    <button class="chip" data-q="patent">patent</button>
+  </div>
+</header>
+
+<main class="results" id="results">
+  <div class="meta" id="meta"></div>
+
+  <section id="experience" data-section>
+    <h2>Experience</h2>
+    <div class="list">
+
+      <article class="item" id="pg" data-kind="experience"><div class="crumb">Procter &amp; Gamble · Cincinnati, OH · May–August 2026</div><h3>Digital Innovation Intern<span class="role">Oral Care R&amp;D</span></h3><p>Connected stakeholder needs with engineering implementation for an R&amp;D knowledge chatbot and automated data pipeline spanning 5,000+ research documents.</p><details><summary>More detail</summary><ul><li>Surfaced stakeholder needs for an R&amp;D knowledge chatbot through interviews and stakeholder sessions; clarified expectations with my manager and coach and translated requirements into technical questions for engineering discussions.</li><li>Coordinated with a Europe-based engineer and scheduled user testing so feedback could inform subsequent technical iterations.</li><li>Evaluated an existing RAG pipeline for domain-specific retrieval, informing the choice of Databricks-native retrieval and text-to-SQL tools.</li><li>Built an automated pipeline (ClaimSync) to scrape, parse, and extract structured codes from 5,000+ research documents; loaded results to Databricks to power downstream search and AI retrieval.</li></ul>
+
+</details>
+
+<div class="pg-viz" id="pg-viz">
+  <div class="pg-tabs">
+    <button class="pg-tab on" data-tab="overview">Project Overview</button>
+    <button class="pg-tab" data-tab="claimsync">ClaimSync</button>
+    <button class="pg-tab" data-tab="center">Claims Center</button>
+    <button class="pg-tab" data-tab="ai">Claims AI</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="pg-panel" id="pg-overview">
+    <div class="pg-row">
+      <div class="pg-box cs">
+        <div class="pg-title">ClaimSync</div>
+        <div class="pg-sub">Automated collection &amp; parsing of 5,000+ R&amp;D claims documents into a structured database</div>
+        <span class="pg-badge cs">① Structure the data</span>
+      </div>
+      <div class="pg-arr">→</div>
+      <div class="pg-box cc">
+        <div class="pg-title">Claims Center</div>
+        <div class="pg-sub">Power BI dashboard over joined POA + POC data — 13 filter dimensions</div>
+        <span class="pg-badge cc">② Make it searchable</span>
+      </div>
+      <div class="pg-arr">→</div>
+      <div class="pg-box ai">
+        <div class="pg-title">Claims AI</div>
+        <div class="pg-sub">GPT-4.1 orchestrator with dual RAG + Text2SQL retrieval via a DashApp frontend</div>
+        <span class="pg-badge ai">③ Make it conversational</span>
+      </div>
+    </div>
+    <p class="pg-caption">Three successive systems built over Summer 2026 at P&amp;G Oral Care R&amp;D · Cincinnati, OH</p>
+  </div>
+
+  <!-- CLAIMSYNC -->
+  <div class="pg-panel hide" id="pg-claimsync">
+    <div class="pg-row">
+      <div class="pg-box cs">
+        <div class="pg-title">① Download Review Docs</div>
+        <div class="pg-sub">Automated HTML scraping of Claims Manager website; downloads POC review documents</div>
+      </div>
+      <div class="pg-arr">→</div>
+      <div class="pg-box cs">
+        <div class="pg-title">② Download Attachments</div>
+        <div class="pg-sub">Parser opens each document and extracts embedded POC .docx attachments</div>
+      </div>
+      <div class="pg-arr">→</div>
+      <div class="pg-box cs">
+        <div class="pg-title">③ Find FOP Codes</div>
+        <div class="pg-sub">Extracts &amp; characterizes 8-digit codes — FOP, PMP, POA, FPC — using context rules</div>
+      </div>
+    </div>
+    <p class="pg-caption">All three steps run end-to-end via CLI: <code style="font-size:11px;background:var(--surface);padding:1px 5px;border-radius:4px;border:1px solid var(--line)">gcas-interactive</code></p>
+  </div>
+
+  <!-- CLAIMS CENTER -->
+  <div class="pg-panel hide" id="pg-center">
+    <div class="pg-vstack">
+      <div class="pg-sources">
+        <div class="pg-box src" style="flex:1"><div class="pg-title" style="font-size:12px">POA Data</div><div class="pg-sub">Databricks</div></div>
+        <div class="pg-arr">+</div>
+        <div class="pg-box src" style="flex:1"><div class="pg-title" style="font-size:12px">POC Data</div><div class="pg-sub">via ClaimSync</div></div>
+        <div class="pg-arr">+</div>
+        <div class="pg-box src" style="flex:1"><div class="pg-title" style="font-size:12px">SharePoint URLs</div><div class="pg-sub">attachment links</div></div>
+      </div>
+      <div class="pg-arr" style="font-size:13px;color:var(--muted)">↓&nbsp; KNIME workflow — join on FOPs &nbsp;↓</div>
+      <div class="pg-box join pg-wide">
+        <div class="pg-title">Final Data Table</div>
+        <div class="pg-sub">Enriched columns: POA# · FPC life stage · Segments · Regions · Brand / sub-brand · Market claims</div>
+      </div>
+      <div class="pg-arr" style="font-size:13px;color:var(--muted)">↓</div>
+      <div class="pg-col3">
+        <div class="pg-box out-y" style="flex:1"><div class="pg-title" style="font-size:12px">Power BI Dashboard</div><div class="pg-sub">Oral Care Claims Center · 13 filter dimensions</div></div>
+        <div class="pg-box" style="flex:1"><div class="pg-title" style="font-size:12px">Databricks</div><div class="pg-sub">stored for downstream Claims AI retrieval</div></div>
+      </div>
+    </div>
+    <p class="pg-caption">KNIME joins three sources on 8-digit FOP codes; Power BI enables cross-filter search by FOP, FPC, Brand, Segment, Region, and more</p>
+  </div>
+
+  <!-- CLAIMS AI -->
+  <div class="pg-panel hide" id="pg-ai">
+    <div class="pg-vstack">
+      <div class="pg-box pg-wide" style="text-align:center"><div class="pg-title">User Question</div></div>
+      <div class="pg-arr" style="font-size:13px;color:var(--muted)">↓</div>
+      <div class="pg-box ai pg-wide">
+        <div class="pg-title">GPT-4.1 Orchestrator</div>
+        <ul class="pg-bullets">
+          <li>Safety screening</li>
+          <li>Question classification — 4 types: Structured Retrieval, Semantic Discovery, Analytical Comparison, Support Generation</li>
+          <li>Parallel retrieval across both backends</li>
+          <li>Answer synthesis</li>
+        </ul>
+      </div>
+      <div class="pg-col3" style="align-items:flex-start">
+        <div style="flex:none;padding-top:4px;color:var(--muted);font-size:13px;width:100%;text-align:center">↙&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↘</div>
+      </div>
+      <div class="pg-col3">
+        <div class="pg-box" style="flex:1;border-color:var(--blue)"><div class="pg-title" style="font-size:12px;color:var(--blue-deep)">Vector Search (RAG)</div><div class="pg-sub">Databricks · semantic discovery of claims documents</div></div>
+        <div class="pg-box" style="flex:1;border-color:var(--lav)"><div class="pg-title" style="font-size:12px;color:var(--lav-deep)">Genie / Text2SQL</div><div class="pg-sub">Databricks · structured retrieval from claims database</div></div>
+      </div>
+      <div class="pg-arr" style="font-size:13px;color:var(--muted)">↓ synthesize ↓</div>
+      <div class="pg-box ai pg-wide" style="text-align:center"><div class="pg-title">Response</div><div class="pg-sub">Grounded in both semantic matches and structured data rows</div></div>
+    </div>
+    <p class="pg-caption">Frontend: DashApp · Deployed on Databricks · GPT-4.1 routes each query to the right retrieval backend</p>
+  </div>
+</div>
+
+<p class="project-links"></p><div class="tags"><span class="t">stakeholder coordination</span><span class="t">user testing</span><span class="t">RAG</span><span class="t">Databricks</span><span class="t">SQL</span></div></article>
+
+      <article class="item" id="mafold" data-kind="experience"><div class="crumb">Mafold · July 2026–present</div><h3>Co-founder<span class="role">AI agent product development</span></h3><p>I work on turning user needs into product priorities, technical requirements, and clearer ways for a remote team to collaborate.</p><details><summary>More detail</summary><ul><li>Identified a gap in sharing personal-agent work across teams; proposed agent-to-agent collaboration and broke the concept into technical tasks and privacy requirements with a backend engineer.</li><li>Co-defined a proposed access-control workflow with owner-managed allowlists and owner-consent escalation for sensitive requests.</li><li>Helped establish weekly team syncs and shared issue reporting across a 12-hour time difference, with agent-first troubleshooting and backend escalation.</li><li>Identified 12 product gaps across privacy, orchestration, onboarding, and model routing; organized triage using 3 issue categories and 5 priority levels.</li></ul></details><p class="project-links"><a href="https://mafold.com">Product website ↗</a></p><div class="tags"><span class="t">product</span><span class="t">multi-agent</span><span class="t">requirements</span><span class="t">remote coordination</span></div></article>
+
+      <article class="item" id="kitchin" data-kind="experience"><div class="crumb">Carnegie Mellon University · December 2025–present</div><h3>Kitchin Lab Researcher<span class="role">Viscosity prediction &amp; laboratory automation</span></h3><p>I investigate whether ML models answer the scientific question we actually care about, and connect experimental automation with predictive modeling.</p><details><summary>More detail</summary><ul><li><span id="viscosity"></span><strong>Viscosity benchmark audit:</strong> Audited 39,077 measurements; standardized 1,733 molecular representations into 1,367 unique molecules and found training overlap in 27 of 65 test molecules.</li><li>Showed structure-based models outperform structure-free learned embeddings for viscosity prediction (RMSE 0.060 vs 0.105 on held-out mixtures; 0.127 vs 0.314 on unseen molecules) using custom train/test splits, a physics mixing-rule baseline, and multi-seed checks; separately, RDKit molecular descriptors cut error by 56% over structure-free embeddings (RMSE 0.110 → 0.048).</li><li>Designed and executed 8 MixEmbed robustness tests, identifying 7 defects involving input validation, missing-data handling, and dependency compatibility. Findings communicated to the library maintainer resulted in fixes for all 7 issues.</li><li><strong>Opentrons Flex:</strong> Automated 96 dye mixtures at 4 wavelengths. Trained regression models on 76 wells and evaluated 20 held-out wells (R² 0.9912–0.9989; MAE 0.0106–0.0296 OD).</li></ul></details><p class="project-links"><a href="#kitchin">See Kitchin Lab section ↗</a></p><div class="tags"><span class="t">viscosity</span><span class="t">ML evaluation</span><span class="t">regression</span><span class="t">Opentrons Flex</span><span class="t">Python</span></div></article>
+
+      <article class="item" data-kind="experience">
+        <div class="crumb">Carnegie Mellon University <span class="dot"></span> Robinson Lab <span class="when">Sep 2024 – May 2026</span></div>
+        <h3>Research Assistant <span class="role">Protein purification &amp; yeast transformation</span></h3>
+        <p>Designed and led troubleshooting of a yeast and mammalian protein purification protocol across 7 controlled factors, raising protein yield by 200%.</p>
+        <details><summary>More detail</summary>
+          <ul>
+            <li>Validated results with gel electrophoresis and Western blot.</li>
+            <li>Ran collaborative yeast transformation experiments targeting GPCRs using nanodisc technology; funded by a CMU ChESS Research Fellowship and presented at the Berg Scholars Symposium.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="t y">wet lab</span><span class="t">Western blot</span><span class="t">yeast</span><span class="t">GPCRs</span></div>
+      </article>
+
+      <article class="item" data-kind="experience">
+        <div class="crumb">Guangzhou Doublle Bioproducts Co. Ltd <span class="dot"></span> Guangzhou, CN <span class="when">Jun – Sep 2023</span></div>
+        <h3>Research Intern <span class="role">Biomaterials for wound healing</span></h3>
+        <p>Engineered hydrogels incorporating stem cell-derived exosomes to improve wound-healing efficiency; characterized structure and protein content with TEM and Western blotting.</p>
+        <details><summary>More detail</summary>
+          <ul>
+            <li>Conducted in vivo wound-healing studies in mice and analyzed longitudinal biological data.</li>
+            <li>Co-inventor on the 2024 patent “Stem cell exosome-based hair restorer and its application.”</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="t y">patent</span><span class="t">hydrogels</span><span class="t">TEM</span><span class="t">in vivo</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" data-section>
+    <h2>Projects</h2>
+    <div class="list">
+<article class="item" id="brandstorm" data-kind="project"><div class="crumb">L’Oréal Brandstorm 2026 · November 2025–February 2026 · Initial-stage participation</div><h3>ÉCHOlogne<span class="role">Market research &amp; product concept development</span></h3><p>Helped shape a Prada-aligned fragrance concept: a refillable dual-chamber system paired with an NFC-connected app for scent discovery, visualizations, and music.</p><details><summary>More detail</summary><ul><li>Conducted market and competitor research to inform brand selection and identify opportunities in personalization, brand identity, and differentiation from lower-cost alternatives.</li><li>Contributed to feature definition, pricing, and a phased rollout roadmap for the proposed product.</li><li>The deck presents a competition concept and proposed business plan. Financial forecasts and sustainability figures are targets or estimates, not achieved operating results.</li></ul></details><p class="project-links"><a href="../assets/Loreal_Brandstorm.pdf">Concept deck ↗</a></p><div class="tags"><span class="t">product</span><span class="t">market research</span><span class="t">pricing</span><span class="t">roadmap</span></div></article>
+
+      <article class="item" data-kind="project">
+        <div class="crumb">Carnegie Mellon <span class="dot"></span> Data Visualization (06-643), graduate course <span class="when">Jan – Feb 2026</span></div>
+        <h3>Early Yeast Culture Outcome Prediction</h3>
+        <p>Can the first four hours of a yeast growth curve predict final GFP productivity? Engineered kinetic features from 75 samples across three carbon sources (YPD, YPG, YPDG) and compared symbolic regression, Random Forest, and XGBoost.</p>
+        <details><summary>More detail</summary>
+          <ul>
+            <li>Features: initial biomass, maximum growth rate (μ<sub>max</sub>), lag time, early biomass accumulation (AUC<sub>4h</sub>), and curvature; raw OD smoothed with a Savitzky–Golay filter after blank validation and abnormal-well removal.</li>
+            <li>Symbolic regression on log-transformed productivity reached R² = 0.9876 and MSE = 0.1023 on 23 held-out samples; t-SNE showed media type structures early growth phenotypes.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="t">symbolic regression</span><span class="t">XGBoost</span><span class="t">feature engineering</span><span class="t b">Python</span><span class="t y">yeast</span></div>
+      </article>
+
+      <article class="item" data-kind="project">
+        <div class="crumb">Carnegie Mellon <span class="dot"></span> Creating Scientific Software (06-643) <span class="when">Spring 2026</span></div>
+        <h3>Mana · AI study scheduler for Canvas</h3>
+        <p>A Python CLI that pulls Canvas assignments and Google Calendar events, uses Gemini to classify deadlines and build a daily study plan around your habits, and sends email and SMS reminders through the Gmail API. Iterated through five versions.</p>
+        <details><summary>More detail</summary>
+          <ul>
+            <li>Natural-language schedule edits (<code>mana schedule "add gym at 3pm"</code>), submission-status indicators from the Canvas Submissions API, fuzzy deduplication of calendar and Canvas items, and a daily cron job.</li>
+            <li>Interactive <code>setup</code> command with live credential validation; 100+ pytest tests and GitHub Actions CI.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="t">Gemini API</span><span class="t">Google OAuth</span><span class="t b">Python</span><span class="t b">pytest</span><span class="t b">CI</span></div>
+      <p class="project-links"><a href="https://github.com/feixia2754/Canvas_manager">GitHub ↗</a></p></article>
+
+      <article class="item" data-kind="project">
+        <div class="crumb">Carnegie Mellon <span class="dot"></span> Fluid Mechanics term project <span class="when">Spring 2026</span></div>
+        <h3>Inclined Venturi Meter for Fertilizer Irrigation</h3>
+        <p>Used SolidWorks and COMSOL in a four-person class project to design and analyze an irrigation-inspired Venturi meter operating at a 45° incline; compared simulations and theory with physical prototype measurements.</p>
+        <details><summary>More detail</summary>
+          <ul>
+            <li>Geometry: 160 mm length, 18 mm inlet/outlet, 6 mm throat, 135° elbow, and angled manometer bases so the tubes stay vertical on the incline; the team used a resin-printed prototype with a target budget below $25.</li>
+            <li>Compared Bernoulli/continuity theory, COMSOL simulation (~0.6 m/s centerline throat velocity), and bench measurements (1649 Pa inlet → 472 Pa throat); the ~785 Pa hydrostatic term proved small relative to velocity-driven pressure change.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="t y">SolidWorks</span><span class="t y">COMSOL</span><span class="t">3D printing</span><span class="t">fluid dynamics</span></div>
+      </article>
+
+      <article class="item" id="monument-valley" data-kind="project"><div class="crumb">Carnegie Mellon · May 2025</div><h3>Monument Valley Game Replica<span class="role">15-112 term project · Group leader</span></h3><p>Led a student team to develop a playable Python game selected for the Top 20 Projects Gallery out of 150 projects.</p><details><summary>More detail</summary><ul><li>Implemented 3D-to-2D projection, matrix transformations, interactive rotation, and screen transitions.</li></ul></details><p class="project-links"><a href="https://github.com/feixia2754/Replica-of-Monument-Valley-CMU-15112-S25-term-project-">GitHub ↗</a> · <a href="https://drive.google.com/file/d/1ideAAuHOs1DEeXDpG0cGaokMOzICyotT/view">Video demo ↗</a></p><div class="tags"><span class="t">Python</span><span class="t">graphics</span><span class="t">team leadership</span></div></article>
+    </div>
+  </section>
+
+  <section id="skills" data-section>
+    <h2>Skills</h2>
+    <div class="skillgrid">
+      <div class="skill item" data-kind="skill"><h4>Programming &amp; data</h4><div class="tags"><span class="t">Python</span><span class="t">NumPy</span><span class="t">pandas</span><span class="t">scikit-learn</span><span class="t">seaborn</span><span class="t">SQL</span><span class="t">C/C++</span><span class="t">MATLAB</span><span class="t">Git</span><span class="t">Databricks</span></div></div>
+      <div class="skill item" data-kind="skill"><h4>Machine learning</h4><div class="tags"><span class="t">LLM orchestration</span><span class="t">RAG</span><span class="t">text-to-SQL</span><span class="t">regression</span><span class="t">symbolic regression</span><span class="t">XGBoost</span><span class="t">feature engineering</span><span class="t">cross-validation</span></div></div>
+      <div class="skill item" data-kind="skill"><h4>Design &amp; simulation</h4><div class="tags"><span class="t">SolidWorks</span><span class="t">COMSOL Multiphysics</span><span class="t">3D printing</span><span class="t">Opentrons Flex</span></div></div>
+      <div class="skill item" data-kind="skill"><h4>Wet lab</h4><div class="tags"><span class="t">protein purification</span><span class="t">Western blot</span><span class="t">gel electrophoresis</span><span class="t">yeast transformation</span><span class="t">TEM</span><span class="t">in vivo studies</span></div></div>
+    </div>
+  </section>
+
+  <section id="honors" data-section>
+    <h2>Honors</h2>
+    <div class="honors">
+      <div class="honor item" data-kind="honor"><div class="ic" style="background:var(--yellow-soft)">★</div><div><b>Dean's List</b><span>Fall 2024 and Spring 2026</span></div></div>
+      <div class="honor item" data-kind="honor"><div class="ic" style="background:var(--lav-soft)">◆</div><div><b>CMU ChESS Research Fellowship</b><span>$4,500 (2025); presented at the Berg Scholars Symposium</span></div></div>
+      <div class="honor item" data-kind="honor"><div class="ic" style="background:var(--blue-soft)">✦</div><div><b>Patent co-inventor</b><span>“Stem cell exosome-based hair restorer and its application” (2024)</span></div></div>
+      <div class="honor item" data-kind="honor"><div class="ic" style="background:var(--yellow-soft)">▲</div><div><b>Top 20 Projects Gallery</b><span>15-112, Monument Valley replica (2025)</span></div></div>
+    </div>
+  </section>
+
+  <section id="education" data-section>
+    <h2>Education</h2>
+    <article class="item" data-kind="education">
+      <div class="crumb">Pittsburgh, PA <span class="when">Expected May 2028</span></div>
+      <h3>Carnegie Mellon University <span class="role">B.S. Chemical Engineering · Minors in Biomedical Engineering and Machine Learning</span></h3>
+      <p>Relevant coursework: Artificial Intelligence and Machine Learning I; Computational Optimization and Machine Learning for Chemical Engineering; Probability Theory for Computer Scientists; Principles of Imperative Computation.</p>
+    </article>
+  </section>
+
+  <section id="contact" data-section>
+    <h2>Contact</h2>
+    <div class="contact item" data-kind="contact" style="border:0;background:transparent;padding:0;box-shadow:none">
+      <a href="mailto:feix2@andrew.cmu.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>feix2@andrew.cmu.edu</a>
+      <a href="https://www.linkedin.com/in/fayexia05" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.4 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.5 3 5.5 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.6V8z"/></svg>LinkedIn</a>
+      <a href="https://github.com/feixia2754" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">Your search — <b id="emptyq"></b> — did not match anything on this page.<br>Try “LLM”, “yeast”, “SolidWorks”, or clear the search.</div>
+</main>
+
+<footer>Faye (Fei) Xia · Carnegie Mellon University · updated November 2026</footer>
+<a href="#" class="toplink" id="toplink" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
+
+<script>
+(function(){
+  const q=document.getElementById('q'), clear=document.getElementById('clear'), meta=document.getElementById('meta'),
+        empty=document.getElementById('empty'), emptyq=document.getElementById('emptyq'),
+        items=[...document.querySelectorAll('.item')], sections=[...document.querySelectorAll('section[data-section]')],
+        chips=[...document.querySelectorAll('.chip')], toplink=document.getElementById('toplink');
+  items.forEach(el=>{el.dataset.text=el.textContent.toLowerCase(); el.dataset.html=el.innerHTML;});
+
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function highlight(el,term){
+    el.innerHTML=el.dataset.html;
+    if(!term) return;
+    const re=new RegExp('('+esc(term)+')','gi');
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
+    const nodes=[]; let n; while((n=walker.nextNode())) if(re.test(n.nodeValue)) nodes.push(n);
+    nodes.forEach(node=>{
+      const span=document.createElement('span');
+      span.innerHTML=node.nodeValue.replace(re,'<mark>$1</mark>');
+      node.parentNode.replaceChild(span,node);
+    });
+    el.querySelectorAll('details').forEach(d=>{ if(d.querySelector('mark')) d.open=true; });
+  }
+
+  let t;
+  function run(){
+    const term=q.value.trim(), low=term.toLowerCase();
+    clear.hidden=!term;
+    chips.forEach(c=>c.classList.toggle('on',c.dataset.q.toLowerCase()===low));
+    let shown=0;
+    items.forEach(el=>{
+      const hit=!low||el.dataset.text.includes(low);
+      el.classList.toggle('hide',!hit);
+      highlight(el, hit?term:'');
+      if(hit) shown++;
+    });
+    sections.forEach(s=>s.classList.toggle('hide',!s.querySelector('.item:not(.hide)')));
+    empty.classList.toggle('show',shown===0); emptyq.textContent=term;
+    meta.innerHTML= term ? `About <em>${shown}</em> result${shown===1?'':'s'} for <em>“${term.replace(/</g,'&lt;')}”</em>` : `About <em>${items.length}</em> results (0.00 seconds)`;
+  }
+  q.addEventListener('input',()=>{clearTimeout(t); t=setTimeout(run,90);});
+  q.addEventListener('keydown',e=>{ if(e.key==='Enter'){ run(); document.getElementById('results').scrollIntoView({behavior:'smooth'}); } if(e.key==='Escape'){ q.value=''; run(); } });
+  clear.addEventListener('click',()=>{q.value=''; run(); q.focus();});
+  document.getElementById('searchBtn').addEventListener('click',()=>{run(); document.getElementById('results').scrollIntoView({behavior:'smooth'});});
+  chips.forEach(c=>c.addEventListener('click',()=>{ q.value=c.classList.contains('on')?'':c.dataset.q; run(); }));
+  document.getElementById('lucky').addEventListener('click',()=>{
+    q.value=''; run();
+    const pool=items.filter(el=>el.dataset.kind==='project'||el.dataset.kind==='experience');
+    const pick=pool[Math.floor(Math.random()*pool.length)];
+    pick.scrollIntoView({behavior:'smooth',block:'center'});
+    const d=pick.querySelector('details'); if(d) d.open=true;
+    pick.style.borderColor='var(--yellow)'; pick.style.boxShadow='0 0 0 4px var(--yellow-soft)';
+    setTimeout(()=>{pick.style.borderColor=''; pick.style.boxShadow='';},1800);
+  });
+  // P&G viz tabs
+  document.querySelectorAll('.pg-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const target=tab.dataset.tab;
+      document.querySelectorAll('.pg-tab').forEach(t=>t.classList.toggle('on',t===tab));
+      document.querySelectorAll('.pg-panel').forEach(p=>p.classList.toggle('hide',p.id!=='pg-'+target));
+    });
+  });
+  // Highlight scroll target
+  function flashTarget(el){
+    el.style.transition='box-shadow .15s,border-color .15s';
+    el.style.borderColor='var(--blue)'; el.style.boxShadow='0 0 0 3px var(--blue-soft)';
+    setTimeout(()=>{el.style.borderColor=''; el.style.boxShadow='';},1400);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href').slice(1);
+      const target=document.getElementById(id);
+      if(target){setTimeout(()=>flashTarget(target),350);}
+    });
+  });
+  window.addEventListener('scroll',()=>toplink.classList.toggle('show',window.scrollY>500),{passive:true});
+  toplink.addEventListener('click',e=>{e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); q.focus();});
+  run();
+})();
+</script>
+</body>
+</html>
